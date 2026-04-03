@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FXD ROLEPLAY - Código Penal Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --blue-dark: #16213e;
+            --blue-darker: #0f1729;
+            --gold-primary: #d4af37;
+            --gold-light: #f4d03f;
+            --gold-dark: #b8860b;
+            --gold-pale: #c9b037;
+            --text-primary: #f0f0f0;
+            --text-secondary: #a0a0a0;
+            --border-gold: rgba(212, 175, 55, 0.3);
+            --red-alert: #dc143c;
+            --green-success: #4ade80;
+        }
+
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #12121a 50%, #0f1729 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Padrão de grade sutil no fundo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Container principal */
+        .main-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Header com selo oficial */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 3px solid var(--gold-primary);
+            position: relative;
+        }
+
+        .header::before,
+        .header::after {
+            content: '§';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: var(--gold-primary);
+            font-family: 'Cinzel', serif;
+        }
+
+        .header::before { left: 20px; }
+        .header::after { right: 20px; }
+
+        .header-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .header-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--gold-pale);
+            letter-spacing: 4px;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Seção superior - Dados do acusado */
+        .top-section {
+            background: linear-gradient(145deg, var(--bg-card), var(--blue-darker));
+            border: 2px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .input-group label {
+            display: block;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            color: var(--gold-pale);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-gold);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        /* Toggle Fiança */
+        .bail-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border: 1px solid var(--border-gold);
+        }
+
+        .bail-label {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-pale);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .bail-options {
+            display: flex;
+            gap: 15px;
+        }
+
+        .bail-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px 16px;
+            border: 1px solid var(--border-gold);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .bail-option:hover {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .bail-option.active {
+            background: linear-gradient(145deg, var(--gold-dark), var(--gold-primary));
+            border-color: var(--gold-primary);
+            color: #000;
+            font-weight: 700;
+        }
+
+        .bail-option.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background: rgba(100, 100, 100, 0.2);
+            border-color: #555;
+        }
+
+        .bail-option input {
+            display: none;
+        }
+
+        /* Cards de resumo */
+        .summary-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            background: linear-gradient(145deg, rgba(0, 0, 0, 0.5), rgba(26, 26, 36, 0.8));
+            border: 1px solid var(--border-gold);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+        }
+
+        .summary-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: var(--gold-pale);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .summary-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+
+        .summary-value.gold {
+            color: var(--gold-light);
+        }
+
+        .summary-value.red {
+            color: #ff6b6b;
+        }
+
+        .summary-value.green {
+            color: #4ade80;
+        }
+
+        /* Área principal */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 1fr 120px;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 1400px) {
+            .main-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            .action-buttons {
+                grid-column: 1 / -1;
+                flex-direction: row !important;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .summary-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Panels */
+        .panel {
+            background: linear-gradient(145deg, var(--bg-card), var(--blue-darker));
+            border: 2px solid var(--border-gold);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .panel-header {
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+            padding: 15px 20px;
+            border-bottom: 2px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .panel-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-title::before {
+            content: '⚖';
+            font-size: 1.3rem;
+        }
+
+        .panel-body {
+            padding: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        /* Busca de artigos */
+        .search-box {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-gold);
+            border-radius: 6px;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+
+        /* Categorias */
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .category-tab {
+            padding: 8px 14px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            color: var(--gold-pale);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .category-tab:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--gold-primary);
+            transform: translateY(-2px);
+        }
+
+        .category-tab.active {
+            background: linear-gradient(145deg, var(--gold-dark), var(--gold-primary));
+            color: #000;
+            border-color: var(--gold-primary);
+            font-weight: 700;
+        }
+
+        /* Lista de artigos */
+        .articles-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .article-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gold-primary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .article-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--border-gold);
+            transform: translateX(5px);
+        }
+
+        .article-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .article-item.selected {
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+            border-color: var(--gold-primary);
+            border-left: 3px solid var(--gold-primary);
+        }
+
+        .article-item.selected::before {
+            transform: scaleY(1);
+        }
+
+        .article-item.no-bail-selected {
+            border-color: var(--red-alert);
+            background: linear-gradient(90deg, rgba(220, 20, 60, 0.2), rgba(220, 20, 60, 0.1));
+        }
+
+        .article-number {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            color: var(--gold-primary);
+            font-size: 0.9rem;
+            margin-right: 10px;
+            min-width: 60px;
+        }
+
+        .article-name {
+            flex: 1;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .article-penalty {
+            text-align: right;
+            font-size: 0.85rem;
+        }
+
+        .article-time {
+            color: #ff6b6b;
+            font-weight: 700;
+        }
+
+        .article-fine {
+            color: var(--gold-light);
+        }
+
+        .no-bail-tag {
+            display: inline-block;
+            background: linear-gradient(145deg, #8b0000, #dc143c);
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-left: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Atenuantes */
+        .attenuate-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .attenuate-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .attenuate-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--border-gold);
+            transform: translateX(5px);
+        }
+
+        .attenuate-item.selected {
+            background: linear-gradient(90deg, rgba(74, 222, 128, 0.15), rgba(74, 222, 128, 0.05));
+            border-color: #4ade80;
+            border-left: 3px solid #4ade80;
+        }
+
+        .attenuate-check {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--border-gold);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .attenuate-item.selected .attenuate-check {
+            background: #4ade80;
+            border-color: #4ade80;
+        }
+
+        .attenuate-check::after {
+            content: '✓';
+            color: #000;
+            font-weight: 900;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .attenuate-item.selected .attenuate-check::after {
+            opacity: 1;
+        }
+
+        .attenuate-info h4 {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+
+        .attenuate-info p {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .attenuate-value {
+            margin-left: auto;
+            color: #4ade80;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Ficha Criminal */
+        .ficha-panel {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border: 2px solid var(--gold-primary);
+            position: relative;
+        }
+
+        .ficha-panel::before {
+            content: 'FICHA CRIMINAL';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-primary);
+            padding: 0 15px;
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .ficha-content {
+            padding: 25px 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            min-height: 400px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .ficha-content strong {
+            color: var(--gold-pale);
+        }
+
+        .ficha-label {
+            color: var(--gold-primary);
+            font-weight: 700;
+        }
+
+        /* Botões de ação */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .action-btn {
+            padding: 16px 10px;
+            background: linear-gradient(145deg, var(--blue-darker), var(--bg-card));
+            border: 2px solid var(--border-gold);
+            border-radius: 8px;
+            color: var(--gold-primary);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .action-btn:hover {
+            background: linear-gradient(145deg, var(--gold-dark), var(--gold-primary));
+            color: #000;
+            border-color: var(--gold-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .action-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .action-btn.icon::before {
+            font-size: 1.5rem;
+        }
+
+        .btn-calc::before { content: '⚖'; }
+        .btn-copy::before { content: '📋'; }
+        .btn-code::before { content: '📖'; }
+        .btn-clear::before { content: '🗑'; }
+
+        /* Itens apreendidos */
+        .seized-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-gold);
+            border-radius: 8px;
+        }
+
+        .seized-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-pale);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .seized-textarea {
+            width: 100%;
+            min-height: 80px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-gold);
+            border-radius: 6px;
+            color: var(--text-primary);
+            padding: 12px;
+            font-family: 'Roboto Condensed', sans-serif;
+            resize: vertical;
+        }
+
+        .seized-textarea:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(145deg, var(--gold-dark), var(--gold-primary));
+            border-radius: 4px;
+        }
+
+        /* MODAL CUSTOMIZADO */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            background: linear-gradient(145deg, var(--bg-card), var(--blue-darker));
+            border: 3px solid var(--gold-primary);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(212, 175, 55, 0.3);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-overlay.show .modal-container {
+            transform: scale(1);
+        }
+
+        .modal-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .modal-icon.alert {
+            color: var(--red-alert);
+            text-shadow: 0 0 20px rgba(220, 20, 60, 0.5);
+        }
+
+        .modal-icon.success {
+            color: var(--gold-primary);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .modal-message {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+
+        .modal-message strong {
+            color: var(--gold-light);
+        }
+
+        .modal-crime {
+            background: rgba(220, 20, 60, 0.2);
+            border: 1px solid var(--red-alert);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: 'Cinzel', serif;
+            color: #ff6b6b;
+            font-weight: 700;
+        }
+
+        .modal-btn {
+            padding: 15px 50px;
+            background: linear-gradient(145deg, var(--gold-dark), var(--gold-primary));
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6);
+        }
+
+        .modal-btn.alert {
+            background: linear-gradient(145deg, #8b0000, #dc143c);
+            color: #fff;
+            box-shadow: 0 5px 20px rgba(220, 20, 60, 0.4);
+        }
+
+        .modal-btn.alert:hover {
+            box-shadow: 0 8px 30px rgba(220, 20, 60, 0.6);
+        }
+
+        /* Notificação */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(145deg, var(--gold-dark), var(--gold-primary));
+            color: #000;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 700;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+            transform: translateX(400px);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 1000;
+            font-family: 'Cinzel', serif;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: linear-gradient(145deg, #8b0000, #dc143c);
+            color: #fff;
+        }
+
+        /* Selo de código penal */
+        .seal {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            color: var(--gold-primary);
+            text-align: center;
+            line-height: 1.2;
+            opacity: 0.3;
+            pointer-events: none;
+            transform: rotate(-15deg);
+        }
+
+        .ficha-panel .seal {
+            bottom: 10px;
+            right: 10px;
+            width: 60px;
+            height: 60px;
+            font-size: 0.6rem;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header-title">FXD Roleplay</h1>
+            <p class="header-subtitle">Código Penal Digital</p>
+        </header>
+
+        <!-- Seção Superior -->
+        <div class="top-section">
+            <div class="input-row">
+                <div class="input-group" style="flex: 2;">
+                    <label>Nome do Acusado</label>
+                    <input type="text" class="input-field" id="accusedName" placeholder="Nome completo do indiciado">
+                </div>
+                <div class="input-group">
+                    <label>ID do Acusado</label>
+                    <input type="text" class="input-field" id="accusedId" placeholder="Passaporte">
+                </div>
+                <div class="input-group">
+                    <label>ID do Oficial</label>
+                    <input type="text" class="input-field" id="officerId" placeholder="Matrícula">
+                </div>
+                <div class="input-group">
+                    <label>ID do Advogado</label>
+                    <input type="text" class="input-field" id="lawyerId" placeholder="OAB (opcional)">
+                </div>
+                <div class="bail-section">
+                    <span class="bail-label">Fiança:</span>
+                    <div class="bail-options">
+                        <label class="bail-option" id="bailSim" onclick="setBail(true)">
+                            <input type="radio" name="bail" value="sim">
+                            <span>SIM</span>
+                        </label>
+                        <label class="bail-option active" id="bailNao" onclick="setBail(false)">
+                            <input type="radio" name="bail" value="nao" checked>
+                            <span>NÃO</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards de Resumo -->
+            <div class="summary-row">
+                <div class="summary-card">
+                    <div class="summary-label">Valor da Multa</div>
+                    <div class="summary-value gold" id="totalFine">R$ 0,00</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Valor da Fiança</div>
+                    <div class="summary-value" id="bailValue">R$ 0,00</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Redução</div>
+                    <div class="summary-value green" id="reduction">0%</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Total da Pena</div>
+                    <div class="summary-value red" id="totalTime">0 meses</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conteúdo Principal -->
+        <div class="main-content">
+            <!-- Painel de Artigos -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">Artigos do Código Penal</div>
+                </div>
+                <div class="panel-body">
+                    <input type="text" class="search-box" id="searchArticles" placeholder="Buscar artigos e itens..." onkeyup="searchCrimes()">
+
+                    <div class="category-tabs" id="categoryTabs">
+                        <div class="category-tab active" onclick="showCategory('ordem')">Ordem Pública</div>
+                        <div class="category-tab" onclick="showCategory('vida')">Contra a Vida</div>
+                        <div class="category-tab" onclick="showCategory('violentos')">Violentos</div>
+                        <div class="category-tab" onclick="showCategory('patrimonio')">Patrimônio</div>
+                        <div class="category-tab" onclick="showCategory('roubos')">Roubos</div>
+                        <div class="category-tab" onclick="showCategory('armas')">Armas</div>
+                        <div class="category-tab" onclick="showCategory('narcotrafico')">Narcóticos</div>
+                        <div class="category-tab" onclick="showCategory('dinheiro')">Dinheiro</div>
+                        <div class="category-tab" onclick="showCategory('aleatorios')">Outros</div>
+                        <div class="category-tab" onclick="showCategory('menores')">Menores</div>
+                        <div class="category-tab" onclick="showCategory('transito')">Trânsito</div>
+                    </div>
+
+                    <div class="articles-list" id="articlesList">
+                        <!-- Artigos inseridos via JS -->
+                    </div>
+                </div>
+                <div class="seal">CP<br>FXD</div>
+            </div>
+
+            <!-- Painel de Atenuantes -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title" style="font-size: 1rem;">Atenuantes</div>
+                </div>
+                <div class="panel-body">
+                    <div class="attenuate-list">
+                        <div class="attenuate-item" onclick="toggleAttenuate(this, 20)">
+                            <div class="attenuate-check"></div>
+                            <div class="attenuate-info">
+                                <h4>Réu Primário</h4>
+                                <p>Primeira infração</p>
+                            </div>
+                            <span class="attenuate-value">-20%</span>
+                        </div>
+                        <div class="attenuate-item" onclick="toggleAttenuate(this, 10)">
+                            <div class="attenuate-check"></div>
+                            <div class="attenuate-info">
+                                <h4>Réu Confesso</h4>
+                                <p>Confessou o crime</p>
+                            </div>
+                            <span class="attenuate-value">-10%</span>
+                        </div>
+                        <div class="attenuate-item" onclick="toggleAttenuate(this, 10)">
+                            <div class="attenuate-check"></div>
+                            <div class="attenuate-info">
+                                <h4>Colaboração</h4>
+                                <p>Auxiliou as autoridades</p>
+                            </div>
+                            <span class="attenuate-value">-10%</span>
+                        </div>
+                        <div class="attenuate-item" onclick="toggleAttenuate(this, 15)">
+                            <div class="attenuate-check"></div>
+                            <div class="attenuate-info">
+                                <h4>Porte Legal</h4>
+                                <p>Documentação em dia</p>
+                            </div>
+                            <span class="attenuate-value">-15%</span>
+                        </div>
+                        <div class="attenuate-item" onclick="toggleAttenuate(this, 30)">
+                            <div class="attenuate-check"></div>
+                            <div class="attenuate-info">
+                                <h4>Delação Premiada</h4>
+                                <p>Informações úteis</p>
+                            </div>
+                            <span class="attenuate-value">-30%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="seal">ATN<br>§</div>
+            </div>
+
+            <!-- Ficha Criminal -->
+            <div class="panel ficha-panel">
+                <div class="ficha-content" id="fichaContent">
+<span class="ficha-label">FICHA CRIMINAL - FXD ROLEPLAY</span>
+
+<span class="ficha-label">DADOS DO INDICIADO:</span>
+Nome: [NÃO INFORMADO]
+Passaporte: [NÃO INFORMADO]
+Oficial Responsável: [NÃO INFORMADO]
+Advogado: [NÃO INFORMADO]
+
+<span class="ficha-label">CRIMES COMETIDOS:</span>
+[Nenhum artigo selecionado]
+
+<span class="ficha-label">PENA APLICADA:</span>
+Total da Pena: 0 meses
+Redução Aplicada: 0%
+Total de Multa: R$ 0,00
+Fiança: NÃO
+
+<span class="ficha-label">ITENS APREENDIDOS:</span>
+[Nenhum item registrado]
+
+<span class="ficha-label">ASSINATURAS:</span>
+___________________    ___________________
+Oficial Responsável      Advogado (se houver)
+
+Processo gerado automaticamente pelo
+Sistema de Código Penal Digital FXD
+                </div>
+                <div class="seal">CP<br>§</div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="action-buttons">
+                <button class="action-btn icon btn-calc" onclick="calculate()">
+                    Calcular<br>Pena
+                </button>
+                <button class="action-btn icon btn-copy" onclick="copyFicha()">
+                    Copiar<br>Pena
+                </button>
+                <button class="action-btn icon btn-code" onclick="showCode()">
+                    Código<br>Penal
+                </button>
+                <button class="action-btn icon btn-clear" onclick="clearAll()">
+                    Limpar
+                </button>
+            </div>
+        </div>
+
+        <!-- Itens Apreendidos -->
+        <div class="seized-section">
+            <div class="seized-title">§ Itens Apreendidos / Justificativa</div>
+            <textarea class="seized-textarea" id="seizedItems" placeholder="Liste todos os itens apreendidos e demais observações sobre a prisão..."></textarea>
+        </div>
+    </div>
+
+    <!-- MODAL PERSONALIZADO -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-container">
+            <span class="modal-icon" id="modalIcon">⚠</span>
+            <h2 class="modal-title" id="modalTitle">Aviso</h2>
+            <p class="modal-message" id="modalMessage">Mensagem aqui</p>
+            <div class="modal-crime" id="modalCrimeInfo" style="display: none;"></div>
+            <button class="modal-btn" id="modalBtn" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Dados dos artigos organizados por categoria
+        const articlesData = {
+            ordem: [
+                { num: "Art. 01", name: "Atrapalhar Recrutamento", time: 15, fine: 6000 },
+                { num: "Art. 02", name: "Prisão Militar", time: 40, fine: 10000 },
+                { num: "Art. 03", name: "Desacato", time: 20, fine: 7000 },
+                { num: "Art. 04", name: "Prevaricação", time: 15, fine: 6000 },
+                { num: "Art. 05", name: "Corrupção Passiva", time: 40, fine: 10000 },
+                { num: "Art. 06", name: "QRR Ilegal", time: 20, fine: 8000 }
+            ],
+            vida: [
+                { num: "Art. 07", name: "Homicídio Doloso Qualificado", time: 40, fine: 10000, noBail: true },
+                { num: "Art. 08", name: "Homicídio Funcionário Público", time: 40, fine: 10000, noBail: true },
+                { num: "Art. 09", name: "Tentativa de Homicídio", time: 35, fine: 9000, noBail: true }
+            ],
+            violentos: [
+                { num: "Art. 10", name: "Lesão Corporal", time: 15, fine: 5000 },
+                { num: "Art. 11", name: "Sequestro", time: 40, fine: 10000 }
+            ],
+            patrimonio: [
+                { num: "Art. 12", name: "Furto", time: 10, fine: 5000 },
+                { num: "Art. 13", name: "Receptação de Veículos", time: 20, fine: 6000 }
+            ],
+            roubos: [
+                { num: "Art. 14", name: "Roubo", time: 25, fine: 7000 },
+                { num: "Art. 15", name: "Roubo de Caixa", time: 30, fine: 8000 },
+                { num: "Art. 16", name: "Extorsão", time: 40, fine: 10000 }
+            ],
+            armas: [
+                { num: "Art. 17", name: "Posse de Peças de Armas", time: 10, fine: 5000 },
+                { num: "Art. 18", name: "Posse de Cápsula", time: 10, fine: 5000 },
+                { num: "Art. 19", name: "Tráfico de Armas", time: 40, fine: 10000 },
+                { num: "Art. 20", name: "Porte de Arma Pesada", time: 35, fine: 9000 },
+                { num: "Art. 21", name: "Porte de Arma Leve", time: 25, fine: 7000 },
+                { num: "Art. 22", name: "Tráfico de Munição (+50)", time: 20, fine: 6000 }
+            ],
+            narcotrafico: [
+                { num: "Art. 23", name: "Associação ao Tráfico", time: 35, fine: 9000 },
+                { num: "Art. 24", name: "Posse de Componentes Narcóticos", time: 15, fine: 6000 },
+                { num: "Art. 25", name: "Posse de Drogas", time: 20, fine: 7000 },
+                { num: "Art. 26", name: "Tráfico de Drogas (+50)", time: 40, fine: 10000 }
+            ],
+            dinheiro: [
+                { num: "Art. 27", name: "Dinheiro Sujo", time: 15, fine: 5000 },
+                { num: "Art. 28", name: "Dinheiro Sujo c/ Agravo", time: 30, fine: 8000 }
+            ],
+            aleatorios: [
+                { num: "Art. 29", name: "Falsidade Ideológica", time: 25, fine: 8000 },
+                { num: "Art. 30", name: "Formação de Quadrilha", time: 35, fine: 9000 }
+            ],
+            menores: [
+                { num: "Art. 31", name: "Abuso de Autoridade", time: 15, fine: 7000 },
+                { num: "Art. 32", name: "Ocultação Facial", time: 5, fine: 5000 },
+                { num: "Art. 33", name: "Falsa Comunicação de Crime", time: 15, fine: 5000 },
+                { num: "Art. 34", name: "Perturbação da Ordem", time: 10, fine: 5000 },
+                { num: "Art. 35", name: "Omissão de Socorro", time: 10, fine: 6000 },
+                { num: "Art. 36", name: "Tráfico de Influência", time: 10, fine: 5000 },
+                { num: "Art. 37", name: "Tentativa de Fuga", time: 35, fine: 9000 },
+                { num: "Art. 38", name: "Obstrução da Justiça", time: 15, fine: 7000 },
+                { num: "Art. 39", name: "Ocultação de Provas", time: 25, fine: 8000 },
+                { num: "Art. 40", name: "Uso Indevido do 190", time: 15, fine: 7000 },
+                { num: "Art. 41", name: "Posse de Itens Ilegais", time: 15, fine: 6000 },
+                { num: "Art. 42", name: "Suborno", time: 40, fine: 10000 },
+                { num: "Art. 43", name: "Vandalismo", time: 15, fine: 6000 },
+                { num: "Art. 44", name: "Vandalismo Gov", time: 20, fine: 8000 }
+            ],
+            transito: [
+                { num: "Art. 45", name: "Condução Imprudente", time: 0, fine: 5000 },
+                { num: "Art. 46", name: "Dirigir na Contramão", time: 0, fine: 5000 },
+                { num: "Art. 47", name: "Alta Velocidade", time: 0, fine: 5000 },
+                { num: "Art. 48", name: "Poluição Sonora", time: 0, fine: 5000 },
+                { num: "Art. 49", name: "Corridas Ilegais", time: 20, fine: 8000 },
+                { num: "Art. 50", name: "Uso de Sufilme", time: 0, fine: 5000 },
+                { num: "Art. 51", name: "Veículo Danificado", time: 0, fine: 5000 },
+                { num: "Art. 52", name: "Estacionamento Ilegal", time: 0, fine: 5000 }
+            ]
+        };
+
+        let selectedArticles = [];
+        let selectedAttenuates = [];
+        let bailActive = false;
+        let currentCategory = 'ordem';
+        let noBailCrimesCount = 0;
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            showCategory('ordem');
+            updateFicha();
+        });
+
+        // MODAL FUNCTIONS
+        function showModal(title, message, type = 'alert', crimeInfo = '') {
+            const overlay = document.getElementById('modalOverlay');
+            const icon = document.getElementById('modalIcon');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            const modalCrime = document.getElementById('modalCrimeInfo');
+            const btn = document.getElementById('modalBtn');
+
+            modalTitle.textContent = title;
+            modalMessage.innerHTML = message;
+
+            if (type === 'alert') {
+                icon.textContent = '⚠';
+                icon.className = 'modal-icon alert';
+                btn.className = 'modal-btn alert';
+            } else if (type === 'success') {
+                icon.textContent = '💰';
+                icon.className = 'modal-icon success';
+                btn.className = 'modal-btn';
+            } else if (type === 'info') {
+                icon.textContent = 'ℹ';
+                icon.className = 'modal-icon success';
+                btn.className = 'modal-btn';
+            }
+
+            if (crimeInfo) {
+                modalCrime.textContent = crimeInfo;
+                modalCrime.style.display = 'block';
+            } else {
+                modalCrime.style.display = 'none';
+            }
+
+            overlay.classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+        }
+
+        // Set bail
+        function setBail(value) {
+            // Verificar se há crimes sem fiança
+            if (value && selectedArticles.some(a => a.noBail)) {
+                showModal(
+                    'FIANÇA NEGADA',
+                    'Não é possível conceder fiança pois o acusado cometeu crimes hediondos que não permitem este direito.',
+                    'alert',
+                    'Crimes sem fiança selecionados: ' + selectedArticles.filter(a => a.noBail).length
+                );
+                return;
+            }
+
+            bailActive = value;
+            document.getElementById('bailSim').classList.toggle('active', value);
+            document.getElementById('bailNao').classList.toggle('active', !value);
+
+            // Se ativou a fiança, mostrar aviso sobre divisão do dinheiro
+            if (value) {
+                const totalFine = selectedArticles.reduce((acc, a) => acc + a.fine, 0);
+                const lawyerShare = totalFine * 0.5;
+                const officersShare = totalFine * 0.5;
+
+                showModal(
+                    'FIANÇA CONCEDIDA',
+                    `A fiança foi concedida ao acusado!<br><br>
+                    <strong>50% do dinheiro transferido é do advogado</strong> e 
+                    <strong>os outros 50% fica com os oficiais</strong> que participaram da ação!<br><br>
+                    <span style="color: var(--gold-light);">
+                    💼 Advogado: R$ ${lawyerShare.toLocaleString('pt-BR', {minimumFractionDigits: 2})}<br>
+                    👮 Oficiais: R$ ${officersShare.toLocaleString('pt-BR', {minimumFractionDigits: 2})}
+                    </span>`,
+                    'success'
+                );
+            }
+
+            calculate();
+        }
+
+        // Mostrar categoria
+        function showCategory(category) {
+            currentCategory = category;
+
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            renderArticles();
+        }
+
+        // Renderizar artigos
+        function renderArticles() {
+            const list = document.getElementById('articlesList');
+            list.innerHTML = '';
+
+            articlesData[currentCategory].forEach(article => {
+                const isSelected = selectedArticles.find(a => a.num === article.num);
+                const item = document.createElement('div');
+                item.className = 'article-item' + (isSelected ? ' selected' : '');
+                if (isSelected && article.noBail) {
+                    item.classList.add('no-bail-selected');
+                }
+                item.onclick = () => toggleArticle(article);
+
+                item.innerHTML = `
+                    <span class="article-number">${article.num}</span>
+                    <span class="article-name">${article.name}
+                        ${article.noBail ? '<span class="no-bail-tag">Sem Fiança</span>' : ''}
+                    </span>
+                    <div class="article-penalty">
+                        <div class="article-time">${article.time}m</div>
+                        <div class="article-fine">R$ ${article.fine.toLocaleString()}</div>
+                    </div>
+                `;
+
+                list.appendChild(item);
+            });
+        }
+
+        // Buscar crimes
+        function searchCrimes() {
+            const search = document.getElementById('searchArticles').value.toLowerCase();
+            const list = document.getElementById('articlesList');
+            list.innerHTML = '';
+
+            let foundAny = false;
+
+            Object.keys(articlesData).forEach(category => {
+                articlesData[category].forEach(article => {
+                    if (article.name.toLowerCase().includes(search) || article.num.toLowerCase().includes(search)) {
+                        foundAny = true;
+                        const isSelected = selectedArticles.find(a => a.num === article.num);
+                        const item = document.createElement('div');
+                        item.className = 'article-item' + (isSelected ? ' selected' : '');
+                        if (isSelected && article.noBail) {
+                            item.classList.add('no-bail-selected');
+                        }
+                        item.onclick = () => toggleArticle(article);
+
+                        item.innerHTML = `
+                            <span class="article-number">${article.num}</span>
+                            <span class="article-name">${article.name}
+                                ${article.noBail ? '<span class="no-bail-tag">Sem Fiança</span>' : ''}
+                            </span>
+                            <div class="article-penalty">
+                                <div class="article-time">${article.time}m</div>
+                                <div class="article-fine">R$ ${article.fine.toLocaleString()}</div>
+                            </div>
+                        `;
+
+                        list.appendChild(item);
+                    }
+                });
+            });
+
+            if (!foundAny) {
+                list.innerHTML = '<div style="text-align: center; color: var(--text-secondary); padding: 20px;">Nenhum artigo encontrado</div>';
+            }
+        }
+
+        // Toggle artigo
+        function toggleArticle(article) {
+            const index = selectedArticles.findIndex(a => a.num === article.num);
+
+            if (index > -1) {
+                selectedArticles.splice(index, 1);
+                // Recalcular se ainda há crimes sem fiança
+                const hasNoBail = selectedArticles.some(a => a.noBail);
+                if (!hasNoBail && bailActive) {
+                    // Se não há mais crimes sem fiança, pode manter fiança
+                }
+            } else {
+                // Se for crime sem fiança e fiança estiver ativa
+                if (article.noBail && bailActive) {
+                    // Desativa fiança automaticamente
+                    setBail(false);
+
+                    // Mostrar modal de aviso
+                    showModal(
+                        'CRIME HEDIONDO DETECTADO',
+                        `Como o acusado cometeu <strong>"${article.name} - ${article.num}"</strong>, 
+                        o sujeito <strong>NÃO TERÁ DIREITO À FIANÇA</strong> conforme o Código Penal.`,
+                        'alert',
+                        `${article.num}: ${article.name}`
+                    );
+                }
+
+                selectedArticles.push(article);
+            }
+
+            // Atualizar estado dos botões de fiança
+            updateBailButtons();
+            renderArticles();
+            calculate();
+        }
+
+        // Atualizar estado dos botões de fiança
+        function updateBailButtons() {
+            const hasNoBail = selectedArticles.some(a => a.noBail);
+            const bailSim = document.getElementById('bailSim');
+
+            if (hasNoBail) {
+                bailSim.classList.add('disabled');
+                if (bailActive) {
+                    setBail(false);
+                }
+            } else {
+                bailSim.classList.remove('disabled');
+            }
+        }
+
+        // Toggle atenuante
+        function toggleAttenuate(element, value) {
+            const name = element.querySelector('h4').textContent;
+            const index = selectedAttenuates.findIndex(a => a.name === name);
+
+            if (index > -1) {
+                selectedAttenuates.splice(index, 1);
+                element.classList.remove('selected');
+            } else {
+                selectedAttenuates.push({ name, value });
+                element.classList.add('selected');
+            }
+
+            calculate();
+        }
+
+        // Calcular
+        function calculate() {
+            let totalTime = 0;
+            let totalFine = 0;
+
+            selectedArticles.forEach(article => {
+                totalTime += article.time;
+                totalFine += article.fine;
+            });
+
+            // Calcular redução
+            let reductionPercent = 0;
+            selectedAttenuates.forEach(a => {
+                reductionPercent += a.value;
+            });
+
+            // Aplicar redução
+            let finalTime = totalTime;
+            if (reductionPercent > 0) {
+                finalTime = Math.ceil(totalTime * (1 - reductionPercent / 100));
+            }
+
+            // Se fiança ativa, tempo vai para 0
+            if (bailActive) {
+                finalTime = 0;
+            }
+
+            // Calcular valor da fiança (se aplicável)
+            let bailValue = 0;
+            if (!bailActive && selectedArticles.length > 0) {
+                // Fiança = 50% do total das multas
+                bailValue = Math.ceil(totalFine * 0.5);
+            }
+
+            // Atualizar display
+            document.getElementById('totalFine').textContent = 'R$ ' + totalFine.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+            document.getElementById('bailValue').textContent = 'R$ ' + bailValue.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+            document.getElementById('reduction').textContent = reductionPercent + '%';
+            document.getElementById('totalTime').textContent = finalTime + (finalTime === 1 ? ' mês' : ' meses');
+
+            updateFicha();
+        }
+
+        // Atualizar ficha criminal
+        function updateFicha() {
+            const name = document.getElementById('accusedName').value || '[NÃO INFORMADO]';
+            const id = document.getElementById('accusedId').value || '[NÃO INFORMADO]';
+            const officer = document.getElementById('officerId').value || '[NÃO INFORMADO]';
+            const lawyer = document.getElementById('lawyerId').value || '[NÃO INFORMADO]';
+            const items = document.getElementById('seizedItems').value || '[Nenhum item registrado]';
+
+            let crimesText = selectedArticles.map(a => `• ${a.num}: ${a.name} (${a.time}m / R$ ${a.fine.toLocaleString()})${a.noBail ? ' [SEM FIANÇA]' : ''}`).join('\n');
+            if (crimesText === '') crimesText = '[Nenhum artigo selecionado]';
+
+            let attenuatesText = selectedAttenuates.map(a => `• ${a.name} (-${a.value}%)`).join('\n');
+            if (attenuatesText === '') attenuatesText = '[Nenhuma atenuante aplicada]';
+
+            const totalTime = parseInt(document.getElementById('totalTime').textContent) || 0;
+            const totalFine = document.getElementById('totalFine').textContent;
+            const reduction = document.getElementById('reduction').textContent;
+            const bail = bailActive ? 'SIM (Pena anulada - 50% Advogado / 50% Oficiais)' : 'NÃO';
+
+            const ficha = `<span class="ficha-label">FICHA CRIMINAL - FXD ROLEPLAY</span>
+
+<span class="ficha-label">DADOS DO INDICIADO:</span>
+Nome: ${name}
+Passaporte: ${id}
+Oficial Responsável: ${officer}
+Advogado: ${lawyer}
+
+<span class="ficha-label">CRIMES COMETIDOS (CÓDIGO PENAL):</span>
+${crimesText}
+
+<span class="ficha-label">ATENUANTES APLICADAS:</span>
+${attenuatesText}
+
+<span class="ficha-label">PENA APLICADA:</span>
+Total da Pena Original: ${selectedArticles.reduce((acc, a) => acc + a.time, 0)} meses
+Redução Aplicada: ${reduction}
+Total da Pena Final: ${totalTime} meses
+Total de Multa: ${totalFine}
+Fiança: ${bail}
+
+<span class="ficha-label">ITENS APREENDIDOS:</span>
+${items}
+
+<span class="ficha-label">ASSINATURAS:</span>
+___________________    ___________________
+Oficial Responsável      Advogado (se houver)
+
+Processo gerado automaticamente pelo
+Sistema de Código Penal Digital FXD
+Data: ${new Date().toLocaleDateString('pt-BR')}`;
+
+            document.getElementById('fichaContent').innerHTML = ficha;
+        }
+
+        // Copiar ficha
+        function copyFicha() {
+            const ficha = document.getElementById('fichaContent').innerText;
+            navigator.clipboard.writeText(ficha).then(() => {
+                showNotification('Ficha criminal copiada!');
+            });
+        }
+
+        // Mostrar código penal
+        function showCode() {
+            let code = 'CÓDIGO PENAL - FXD ROLEPLAY\n';
+            code += '═══════════════════════════════════════\n\n';
+
+            Object.keys(articlesData).forEach((category, idx) => {
+                const categoryNames = {
+                    ordem: 'CAPÍTULO I - DA ORDEM PÚBLICA',
+                    vida: 'CAPÍTULO II - CRIMES CONTRA A VIDA',
+                    violentos: 'CAPÍTULO III - CRIMES VIOLENTOS',
+                    patrimonio: 'CAPÍTULO IV - CONTRA O PATRIMÔNIO',
+                    roubos: 'CAPÍTULO V - ROUBOS E EXTORSÃO',
+                    armas: 'CAPÍTULO VI - ARMAS E MUNIÇÕES',
+                    narcotrafico: 'CAPÍTULO VII - NARCOTRÁFICO',
+                    dinheiro: 'CAPÍTULO VIII - LAVAGEM DE DINHEIRO',
+                    aleatorios: 'CAPÍTULO IX - CRIMES DIVERSOS',
+                    menores: 'CAPÍTULO X - INFRAÇÕES MENORES',
+                    transito: 'CAPÍTULO XI - CÓDIGO DE TRÂNSITO'
+                };
+
+                code += categoryNames[category] + '\n';
+                code += '─'.repeat(40) + '\n';
+
+                articlesData[category].forEach(art => {
+                    code += `${art.num}: ${art.name}\n`;
+                    code += `    Pena: ${art.time} meses | Multa: R$ ${art.fine.toLocaleString()}\n`;
+                    if (art.noBail) code += '    [SEM DIREITO A FIANÇA]\n';
+                });
+                code += '\n';
+            });
+
+            alert(code);
+        }
+
+        // Limpar tudo
+        function clearAll() {
+            if (confirm('Deseja realmente limpar toda a ficha criminal?')) {
+                document.getElementById('accusedName').value = '';
+                document.getElementById('accusedId').value = '';
+                document.getElementById('officerId').value = '';
+                document.getElementById('lawyerId').value = '';
+                document.getElementById('seizedItems').value = '';
+
+                selectedArticles = [];
+                selectedAttenuates = [];
+
+                document.querySelectorAll('.attenuate-item').forEach(item => {
+                    item.classList.remove('selected');
+                });
+
+                if (bailActive) setBail(false);
+
+                renderArticles();
+                calculate();
+                showNotification('Ficha criminal resetada!');
+            }
+        }
+
+        // Mostrar notificação
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification' + (type === 'error' ? ' error' : '');
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Atualizar ficha em tempo real
+        document.querySelectorAll('.input-field, .seized-textarea').forEach(field => {
+            field.addEventListener('input', updateFicha);
+        });
+    </script>
+</body>
+</html>
